@@ -18,6 +18,7 @@ pipeline/failed_publishes/
 pipeline/research_vault/
 pipeline/planning/
 pipeline/write/
+pipeline/batches/
 
 # Keep empty folders
 !pipeline/topics/.gitkeep
