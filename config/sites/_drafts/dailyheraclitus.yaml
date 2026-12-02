@@ -1,0 +1,93 @@
+# ============================================================================
+# DRAFT — not in the registry (all_sites globs config/sites/*.yaml and skips
+# subfolders). INERT until moved up to config/sites/dailyheraclitus.yaml.
+#
+# NEW wisdom-cluster site (philosophy-daily), added at the vault team's request.
+# To activate:
+#   1. python provision.py new --site dailyheraclitus --domain dailyheraclitus.com \
+#        --niche daily-wisdom --template daily-page --name "Daily Heraclitus"
+#   2. Set sites.cluster = 'philosophy-daily' in the DB (the word_count P4 gate reads
+#      `cluster`, not `cluster_id` — see the cluster fix, 2026-11-16).
+#   3. Add dailyheraclitus.com to the Vercel project + configure DNS.
+#   4. Create + link a persona (new sites get none → author-attribution gates fail).
+#   5. VAULT (the vault team's piece): build a `figures/heraclitus` note + passages
+#      (Diels–Kranz fragments with locators, e.g. DK22 B12 "on those stepping into
+#      the same rivers..."). The vault currently has NO Heraclitus, so vault-research
+#      cannot anchor reflections here until it exists.
+# ============================================================================
+
+site_id: dailyheraclitus
+site_name: Daily Heraclitus
+domain: dailyheraclitus.com
+tier: daily
+niche: daily-wisdom
+template: daily-page
+
+categories:
+- slug: reflections
+  label: Reflections
+  description: Daily meditations on Heraclitus and timeless wisdom
+- slug: flux
+  label: Flux & Change
+  description: Panta rhei — the river, impermanence, and living with change
+- slug: opposites
+  label: Unity of Opposites
+  description: Tension, strife, and how opposites define and need each other
+- slug: logos
+  label: The Logos
+  description: The hidden order and reason running through all things
+- slug: nature
+  label: Nature & Fire
+  description: Physis and the ever-living fire — the world's measured flux
+- slug: commentary
+  label: Commentary
+  description: Analysis and interpretation of the fragments
+
+voice:
+  tone: contemplative, paradoxical, grounded
+  persona: a guide who draws practical meaning from Heraclitus's riddles about change
+  pov: second_person_instructional
+  reading_level: grade_9
+
+article_types:
+- type_id: reflection
+  label: Daily Reflection
+  description: Short daily reflection on a fragment or idea
+  research_depth: shallow
+  word_count_min: 400
+  word_count_max: 700
+  frequency: daily
+  enabled: true
+  model_override: claude-sonnet-4-6   # thinking off by default — reliable with the write parser
+- type_id: deep_dive
+  label: Deep Dive
+  description: Long-form, research-heavy article
+  research_depth: shallow
+  word_count_min: 2000
+  word_count_max: 3500
+  frequency: weekly
+  enabled: true
+- type_id: listicle
+  label: Listicle
+  description: Scannable list-format article
+  research_depth: shallow
+  word_count_min: 1200
+  word_count_max: 2000
+  frequency: 2x_week
+  enabled: true
+
+quality:
+  publish_threshold: 7.5
+  rewrite_threshold: 6.0
+  max_rewrites: 2
+
+output:
+  frontmatter_template:
+    site: dailyheraclitus
+    status: draft
+    author: Daily Heraclitus
+  filename_pattern: YYYY-MM-DD-{slug}.md
+
+meta:
+  created_at: '2026-11-16T00:00:00Z'
+  provisioned_by: draft (claude) — net-new, at vault team's request
