@@ -181,7 +181,9 @@ NICHE_PRESETS = {
             "persona": "thoughtful guide who makes ancient wisdom practical for modern life",
         },
         "publish_threshold": 7.5,
-        "template": "minimal-daily",
+        # All 10 live daily sites use the app-level "daily-page" template; the
+        # prior "minimal-daily" default didn't match any of them.
+        "template": "daily-page",
         "article_types": [
             {
                 "type_id": "daily_reflection",
@@ -204,7 +206,7 @@ NICHE_PRESETS = {
 }
 
 # V2 templates + legacy
-VALID_TEMPLATES = ["magazine", "minimal", "editorial", "docs", "landing", "minimal-daily", "lamphill"]
+VALID_TEMPLATES = ["magazine", "minimal", "editorial", "docs", "landing", "minimal-daily", "daily-page", "lamphill"]
 
 # Tier vocabulary is owned by the pipeline validator (site_loader). Import it so
 # provision.py can never mint a tier that SiteLoader later rejects — the root
