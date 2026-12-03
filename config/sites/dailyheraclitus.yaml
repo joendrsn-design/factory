@@ -1,0 +1,58 @@
+site_id: dailyheraclitus
+site_name: Daily Heraclitus
+domain: dailyheraclitus.com
+tier: daily
+niche: daily-wisdom
+template: daily-page
+categories:
+- slug: reflections
+  label: Reflections
+  description: Daily meditations and contemplations on timeless wisdom
+- slug: philosophy
+  label: Philosophy
+  description: Philosophical teachings and their modern applications
+- slug: virtues
+  label: Virtues
+  description: Explorations of virtue, character, and ethical living
+- slug: practices
+  label: Practices
+  description: Daily practices and exercises for wisdom cultivation
+- slug: teachings
+  label: Teachings
+  description: Core teachings from the source texts
+- slug: commentary
+  label: Commentary
+  description: Analysis and interpretation of classic passages
+voice:
+  pov: third_person
+  reading_level: grade_10
+  tone: contemplative, reverent, accessible
+  persona: thoughtful guide who makes ancient wisdom practical for modern life
+article_types:
+- type_id: daily_reflection
+  label: Daily Reflection
+  description: Short daily meditation on a passage or theme
+  word_count_min: 200
+  word_count_max: 500
+  enabled: true
+  research_depth: moderate
+- type_id: deep_dive
+  label: Deep Dive
+  description: Extended exploration of a teaching or concept
+  word_count_min: 1000
+  word_count_max: 2000
+  enabled: true
+  research_depth: moderate
+quality:
+  publish_threshold: 7.5
+  rewrite_threshold: 6.0
+  max_rewrites: 2
+output:
+  frontmatter_template:
+    site: dailyheraclitus
+    status: draft
+    author: Daily Heraclitus
+  filename_pattern: YYYY-MM-DD-{slug}.md
+meta:
+  created_at: '2026-12-03T04:20:06Z'
+  provisioned_by: provision.py
